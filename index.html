@@ -327,9 +327,9 @@ body.res .answer,body.res .msg{box-shadow:0 14px 44px rgba(20,0,80,.38)}
 .ghost.full .tabhint{opacity:0}
 body:not(.res) .ghost:not(.focused) .tabhint{display:none}
 .ghost.focused .th-a,.ghost:not(.focused) .th-b{display:none}
-body.res .ask input::placeholder{color:transparent}
 .tabhint kbd{margin:0}
 @media(max-width:600px),(hover:none){.tabhint{display:none}}
+.ghost.on+input::placeholder{color:transparent}
 .gt{position:absolute;left:0;top:0;line-height:24px;transition:transform .6s cubic-bezier(.4,0,.2,1),opacity .6s ease;white-space:nowrap}
 .gt.enter{transform:translateY(100%);opacity:0}
 .gt.leave{transform:translateY(-100%);opacity:0}
@@ -375,6 +375,7 @@ kbd{font:600 11px/16px var(--font);background:#fff;border:1px solid #d6c8f2;bord
 /* phones: no rolling ghost ideas, just a plain "Ask AI" placeholder */
 @media(max-width:600px){
   .ghost,.ghost.on{display:none!important}
+  .ghost.on+input::placeholder{color:#6b6b6b}
   .ask input::placeholder,.ask:focus-within input::placeholder,body.res .ask input::placeholder{color:#6b6b6b}
 }
 /* phones: guides become a swipeable carousel (like the live site's featured guides) */
@@ -452,13 +453,115 @@ button,a,.opt,.chip{touch-action:manipulation;-webkit-tap-highlight-color:transp
   body.res .hero-body{padding-bottom:28px}
   .pull.res{padding-top:16px}
 }
+
+/* ---------- v2: an AI searcher, not a chatbot ---------- */
+/* the search bar stays in the purple hero; below it sits one white results area, then the "Get in touch" strip */
+body.res{background:#fff}
+main,body.res main,body:not(.res) main{display:block;background:#fff;padding:0;min-height:0;position:relative;z-index:1}
+body.res .hero{z-index:3;overflow-x:clip;overflow-y:visible}
+body.res .hero-bg{overflow:hidden}
+body.res .chips{display:flex}
+body.res .helper{display:block!important}
+.after-area,body.res .after-area{display:block;background:#fff;padding-top:0}
+#stage,#below{max-width:944px;margin-left:auto;margin-right:auto}
+#stage{padding-top:44px}
+#below{padding-bottom:56px}
+.helpstrip{margin-top:48px}
+@media(min-width:601px){body:not(.res) .hero-body{padding-top:72px;padding-bottom:64px}body.res .hero-body{padding-top:72px;padding-bottom:64px}}
+.thread{grid-template-columns:minmax(0,1fr)}
+.turn,.result,.result>div{min-width:0}
+.bubble{border-radius:8px}
+.answer.bubble{max-width:none}
+body.res .answer,body.res .msg{box-shadow:0 10px 32px rgba(105,5,242,.12)}
+.disc{display:flex;gap:8px;align-items:flex-start;margin:14px 0 0;font-size:13px;line-height:18px;color:var(--muted)}
+.disc svg{flex:none;width:16px;height:16px;margin-top:1px}
+.relq{margin-top:32px}
+#stage .relwrap{margin-top:32px}
+.explain{padding:0 0 8px}
+.exh{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.exi{flex:none;width:40px;height:40px;border-radius:50%;background:var(--purple-10);color:var(--purple);display:grid;place-items:center}
+.exh h2{margin:0;font-size:26px;line-height:32px}
+.exp{margin:0 0 32px;font-size:18px;line-height:28px}
+.exl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.exfig{position:relative;margin:36px 0 0;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,var(--purple-10),#DDF8F3);aspect-ratio:21/8}
+.exfig img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.exfig::after{content:"";position:absolute;inset:auto 0 0 0;height:35%;background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,.0))}
+.expill{position:absolute;right:24px;bottom:24px;display:flex;align-items:center;gap:10px;max-width:calc(100% - 48px);padding:10px 16px;border-radius:8px;background:rgba(255,255,255,.92);box-shadow:0 8px 28px rgba(20,0,80,.28);font-size:15px;line-height:20px;color:#000;white-space:nowrap}
+.expill svg{flex:none;color:var(--purple)}
+.expill span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.expill b{color:var(--purple);margin-right:6px}
+.exl li{min-width:0}
+.exl li+li{border-left:1px solid var(--purple-20);padding-left:28px}
+.exl h3{margin:0 0 6px;font-size:18px;line-height:24px}
+.exl p{margin:0;font-size:16px;line-height:24px;color:var(--muted)}
+@media(max-width:760px){.exl{grid-template-columns:1fr;gap:20px}.exl li,.exl li+li{border-left:3px solid var(--purple-20);padding-left:16px}}
+@media(max-width:600px){
+  body.res .hero-body{padding-top:48px;padding-bottom:72px}
+  body.res h1{font-size:min(48px,calc((100vw - 32px)/7.3))}
+  #stage{padding-top:28px}
+  .exh h2{font-size:21px;line-height:28px}
+  .exp{font-size:16px;line-height:24px;margin-bottom:22px}
+  .exl h3{font-size:17px}
+  .exfig{margin-top:24px;aspect-ratio:4/3}
+  .exfig img{object-position:50% 35%}
+  .expill{right:12px;bottom:12px;max-width:calc(100% - 24px);padding:8px 12px;font-size:13px;line-height:18px}
+  .helpstrip{margin-top:32px}
+  #below{padding-bottom:32px}
+  .relq,#stage .relwrap{margin-top:24px}
+}
+.ask.searching input::placeholder,.ask.searching:focus-within input::placeholder{color:#6b6b6b!important}
+.ask.searching .clear{display:none!important}
+.go:disabled{opacity:.7;cursor:default}
+.disc{margin:24px 0 0}
+/* the right-hand control: a magnifier button, which swaps with the clear (x) once something is typed */
+.go{min-width:48px;padding:0 16px;justify-content:center}
+.clear{width:48px;height:48px;color:#1b1b1b}
+.clear:hover{background:var(--purple-10)}
+.ask.has .go{display:none}
+.ask.searching .go{display:flex}
+.ask.searching .clear{display:none!important}
+h1{text-wrap:balance}
+@media(max-width:600px){h1,body.res h1{font-size:min(40px,calc((100vw - 32px)/9.2))!important;line-height:1.2}}
+/* the search button is just a purple magnifier, no box */
+.go,.go:hover,.go:disabled{background:transparent}
+.go{color:var(--purple)}
+.go:hover{color:var(--purple-dark)}
+.go svg{width:24px;height:24px}
+.ask.searching .go{color:var(--muted);opacity:1}
+.exh h2{display:flex;align-items:center;gap:8px}
+.exs{flex:none;color:var(--purple)}
+@media(max-width:600px){.exs{width:20px;height:20px}}
+/* the search pill on the photo reads as part of the picture: frosted glass, small, not button-like */
+.expill{pointer-events:none;user-select:none;background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);border:1px solid rgba(255,255,255,.35);box-shadow:none;color:rgba(255,255,255,.95);font-size:14px;line-height:20px;padding:8px 14px;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.expill b{color:rgba(255,255,255,.75);font-weight:400;margin-right:4px}
+.expill svg{color:rgba(255,255,255,.85);width:16px;height:16px}
+@media(max-width:600px){.expill{font-size:12px;line-height:16px;padding:6px 10px}}
+/* single static prompt in the bar, visible until you type */
+.ask:focus-within input::placeholder{color:#6b6b6b}
+/* ---------- phones: nothing runs off the side ---------- */
+.ask input{text-overflow:ellipsis}
+@media(max-width:600px){
+  /* the bar: a smaller prompt that fits, tighter spacing */
+  .ask{gap:10px;padding:4px 4px 4px 14px}
+  .ask input{font-size:16px;padding:12px 0}
+  .ask .spark{width:22px;height:22px}
+  /* example chips wrap onto new rows instead of scrolling sideways */
+  .chips{flex-wrap:wrap;overflow:visible;justify-content:center;margin:14px 0 0;padding:0;max-width:none;scroll-snap-type:none}
+  .chip{flex:0 1 auto;white-space:normal;text-align:center;scroll-snap-align:none}
+  html,body{overflow-x:clip}
+  .wrap{padding-left:16px;padding-right:16px}
+  .answer .body,.answer h3.at{overflow-wrap:anywhere}
+  .vs{max-width:100%}
+  .expill{max-width:calc(100% - 24px)}
+  footer.foot{overflow-x:clip}
+}
 </style>
 </head>
 <body class="">
 
 <div class="proto"><div class="wrap">
   <b>Prototype</b>
-  <div class="seg" id="seg" role="group" aria-label="Jump to a screen"><button data-s="idle" aria-pressed="true">Lander</button><button data-s="follow">Conversation</button></div>
+  <div class="seg" id="seg" role="group" aria-label="Jump to a screen"><button data-s="idle" aria-pressed="true">Lander</button><button data-s="answer">Answer</button></div>
 </div></div>
 
 <div id="app">
@@ -474,7 +577,7 @@ button,a,.opt,.chip{touch-action:manipulation;-webkit-tap-highlight-color:transp
 <nav class="mnav" id="mnav" aria-label="Menu" hidden><a href="#">Car Finance</a><a href="#">Bad Credit</a><a href="#">Car Finance Calculator</a><a href="#">Help &amp; Guides</a><a href="#">Company</a><a href="https://my.carfinance247.co.uk" target="_blank" rel="noopener">Sign In</a></nav>
 
 <div class="wrap hero-body">
-  <h1>Help &amp; Guides</h1>
+  <h1>Got a question? Ask AI</h1>
   <p class="helper"><small>The AI searches through our guides and summarises the best answers to your question.</small></p>
 
   <div class="searchwrap">
@@ -482,9 +585,9 @@ button,a,.opt,.chip{touch-action:manipulation;-webkit-tap-highlight-color:transp
     <form class="ask" id="form" role="search" autocomplete="off">
       <svg class="spark" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>
       
-      <div class="field"><div class="ghost" id="ghost" aria-hidden="true"></div><input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="dd" aria-autocomplete="list" aria-describedby="warn" placeholder="Ask our AI your question..." maxlength="200" enterkeyhint="send" autocapitalize="sentences"></div>
+      <div class="field"><div class="ghost" id="ghost" aria-hidden="true"></div><input id="q" type="text" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="dd" aria-autocomplete="list" aria-describedby="warn" placeholder="Type what you're looking for…" maxlength="200" enterkeyhint="send" autocapitalize="sentences"></div>
       <button type="button" class="clear" id="clear" aria-label="Clear search"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
-      <button class="go" type="submit" aria-label="Ask AI"><span class="t">Ask AI</span><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button>
+      <button class="go" type="submit" aria-label="Ask AI"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg></button>
     </form>
     <div class="dd" id="dd" role="listbox" aria-label="Search suggestions"></div>
     <div class="warn" id="warn" role="status"></div>
@@ -493,9 +596,8 @@ button,a,.opt,.chip{touch-action:manipulation;-webkit-tap-highlight-color:transp
 </div>
 </div>
 
-<main><div class="wrap pull" id="stage"></div>
-<div class="dock" id="dock"></div>
-<div class="after-area"><div class="wrap" id="below" style="padding-bottom:56px"></div></div></main>
+<main><div class="wrap" id="stage"></div>
+<div class="after-area"><div class="wrap" id="below"></div></div></main>
 <footer class="foot"><div class="wrap">
   <div class="tp"><div class="tpl"><svg width="24" height="24" viewBox="0 0 24 24" fill="#00B67A" aria-hidden="true"><path d="m12 1 3.1 7.6 8.2.6-6.3 5.3 2 8-7-4.4-7 4.4 2-8L.7 9.200l8.200-.6z"/></svg>Trustpilot</div>
   <div class="tpstars" aria-hidden="true">★★★★★</div><div>TrustScore <b>4.9</b> | <b>60,775</b> reviews</div></div>
@@ -621,22 +723,16 @@ function buildDD(){
   const v=q.value.trim(); ddItems=[]; let h='';
   const row=(i,icon,main,sub,right,cls)=>`<div class="opt ${cls||''}" role="option" id="opt-${i}" data-i="${i}" style="--d:${i*35}ms"><span class="ic">${icon}</span><span class="tx">${main}${sub?`<small>${sub}</small>`:''}</span><span class="rt">${right}</span></div>`;
   if(v){
-    ddItems.push({type:'ask',text:v});
-    h+=row(0,spark,`Ask AI: “${esc(v)}”`,'Get a summarised answer from our guides','<kbd>↵</kbd>','askrow');
     const words=v.toLowerCase().split(/\s+/).filter(w=>w.length>2);
-    const m=Object.entries(GUIDES).map(([id,g])=>({id,g,s:words.filter(w=>g[0].toLowerCase().includes(w)).length})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,2);
     const lv=v.toLowerCase();
     let ps=PBANK.filter(p=>p.toLowerCase()!==lv).map(p=>({p,s:words.filter(w=>p.toLowerCase().includes(w)).length})).filter(x=>x.s>0).sort((a,b)=>b.s-a.s).slice(0,3).map(x=>x.p);
     if(!ps.length)ps=POPULAR.filter(p=>p.toLowerCase()!==lv).slice(0,2);
     if(ps.length){h+='<h4>Suggested questions</h4>';ps.forEach(p=>{const i=ddItems.length;ddItems.push({type:'ask',text:p});h+=row(i,spark,hl(p,v.length>2?v:''),'','<span class="hint">Ask AI</span>')})}
-    if(m.length){h+='<h4>Open a guide</h4>';m.forEach(x=>{const i=ddItems.length;ddItems.push({type:'guide',id:x.id});h+=row(i,arrowOut,hl(x.g[0],v.length>2?v:''),x.g[1]+'','','guiderow')})}
   }else if(document.body.classList.contains('res')){
     /* conversation, nothing typed yet: two parts – follow-up questions (the idea on show first) and the guides behind the latest answer */
     /* the idea on show in the ghost text goes first, then the other follow-ups */
-    const ideas=gIdeas(),first=ideas[gi]||ideas[0],all=[first].concat(ideas.filter(p=>p!==first));
+    const ideas=relIdeas(),all=ideas;
     h+='<h4>Suggested questions</h4>';all.forEach(p=>{const i=ddItems.length;ddItems.push({type:'ask',text:p});h+=row(i,spark,esc(p),'','<span class="hint">Ask AI</span>')});
-    const ans=thread.filter(x=>x.k&&x.phase==='done'),gids=ans.length?DATA[ans[ans.length-1].k].src.slice(0,2):[];
-    if(gids.length){h+='<h4>Open a guide</h4>';gids.forEach(id=>{const g=GUIDES[id],i=ddItems.length;ddItems.push({type:'guide',id});h+=row(i,arrowOut,esc(g[0]),g[1]+'','','guiderow')})}
   }else{
     h+='<h4>Suggested questions</h4>';
     gIdeas().forEach(p=>{const i=ddItems.length;ddItems.push({type:'ask',text:p});h+=row(i,spark,esc(p),'','<span class="hint">Ask AI</span>')});
@@ -648,10 +744,12 @@ let ddOrig='';
 /* arrowing through the list shows the highlighted question in the search box; guides leave it as typed */
 function previewValue(i){const it=ddItems[i];let v=ddOrig;if(it&&it.type==='ask'){const row=$('#opt-'+i);v=(row&&row.classList.contains('askrow')&&ddOrig)?ddOrig:it.text}q.value=v;syncInput();ghostSync();try{q.setSelectionRange(v.length,v.length)}catch(_){}}
 function setActive(i,preview){ddActive=i;dd.querySelectorAll('.opt').forEach((o,k)=>o.setAttribute('aria-selected',k===i));if(i>=0){q.setAttribute('aria-activedescendant','opt-'+i);const el=$('#opt-'+i);el&&el.scrollIntoView({block:'nearest'})}else q.removeAttribute('aria-activedescendant');if(preview)previewValue(i)}
-function openDD(){if(!q.value.trim()&&!isPhone()&&!document.body.classList.contains('res')){closeDD();return}const was=dd.classList.contains('on');buildDD();if(!was){dd.classList.add('fresh');setTimeout(()=>dd.classList.remove('fresh'),600)}dd.classList.add('on');q.setAttribute('aria-expanded','true')}
+function openDD(){if(form.classList.contains('searching'))return;if(!q.value.trim()&&!isPhone()&&!document.body.classList.contains('res')){closeDD();return}const was=dd.classList.contains('on');buildDD();if(!was){dd.classList.add('fresh');setTimeout(()=>dd.classList.remove('fresh'),600)}dd.classList.add('on');q.setAttribute('aria-expanded','true')}
 function closeDD(){dd.classList.remove('on');q.setAttribute('aria-expanded','false');q.removeAttribute('aria-activedescendant')}
 function chooseDD(i){const it=ddItems[i];if(!it)return;closeDD();if(isPhone())q.blur();if(it.type==='ask'){q.value=it.text;ask(it.text)}else{window.open(gurl(it.id),'_blank','noopener')}}
-function syncInput(){form.classList.toggle('has',!!q.value);if(typeof updGo==='function'&&typeof thread!=='undefined')updGo();const p=piiCheck(q.value);warn.classList.toggle('on',!!p);warn.textContent=p?`That looks like ${p}. Please don't share personal details – just ask your question in general terms.`:''}
+/* the clear (x) only shows once a search has been run and the box still holds that question */
+function searchedNow(){const t=thread[thread.length-1];return !!t&&q.value.trim()===t.text}
+function syncInput(){form.classList.toggle('has',searchedNow());if(typeof updGo==='function'&&typeof thread!=='undefined')updGo();const p=piiCheck(q.value);warn.classList.toggle('on',!!p);warn.textContent=p?`That looks like ${p}. Please don't share personal details – just ask your question in general terms.`:''}
 q.addEventListener('focus',()=>{ddOrig=q.value;openDD()});
 q.addEventListener('input',()=>{ddOrig=q.value;syncInput();openDD()});
 q.addEventListener('keydown',e=>{
@@ -663,35 +761,37 @@ q.addEventListener('keydown',e=>{
 });
 dd.addEventListener('mousedown',e=>{e.preventDefault();const o=e.target.closest('.opt');if(o)chooseDD(+o.dataset.i)});
 document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))closeDD()});
-$('#clear').addEventListener('click',()=>{q.value='';syncInput();q.focus();openDD()});
-form.addEventListener('submit',e=>{e.preventDefault();if(form.querySelector('.go.stop')){stop();return}const v=q.value;closeDD();if(isPhone())q.blur();ask(v)});
+$('#clear').addEventListener('click',()=>{q.value='';syncInput();ghostSync();q.focus();openDD()});
+form.addEventListener('submit',e=>{e.preventDefault();if(form.classList.contains('searching'))return;const v=q.value;closeDD();if(isPhone())q.blur();ask(v)});
 
 /* rotating placeholder */
 /* ghost suggestions: roll softly while focused; typed text overlays the idea */
 const IDEAS=["Can I get car finance with a CCJ?","What is PCP?","Can I swap my car on finance?","How long does approval take?","Can I get car finance if I'm on benefits?"];
 let gi=0,gTimer=null;const ghostEl=$('#ghost');
 /* lander: general ideas. In a conversation: follow-up ideas from the latest answer */
-const gIdeas=()=>{if(!document.body.classList.contains('res'))return IDEAS;const a=thread.filter(x=>x.k&&x.phase==='done');return a.length?DATA[a[a.length-1].k].fups:IDEAS};
+const gIdeas=()=>IDEAS;
+function relIdeas(){const a=thread.filter(x=>x.k&&x.phase==='done');return a.length?DATA[a[a.length-1].k].fups:IDEAS}
 const ghostHtml=(typed,idea)=>typed?'<i class="gh">'+esc(typed)+'</i>'+esc(idea.slice(typed.length)):esc(idea);
 const ghostMatch=()=>!q.value||(gIdeas()[gi]||'').toLowerCase().startsWith(q.value.toLowerCase());
 const curGt=()=>ghostEl.querySelector('.gt:not(.leave)');
-const GSHELL=()=>'<div class="gwin"><span class="gt"></span></div><span class="tabhint"><kbd>Tab</kbd>'+(document.body.classList.contains('res')?'<span class="th-a">to ask a follow-up</span><span class="th-b">to use this, or just type your own</span>':'<span>to use</span>')+'</span>';
-function ghostSync(){if(!ghostEl.querySelector('.gwin'))ghostEl.innerHTML=GSHELL();const ideas=gIdeas();if(gi>=ideas.length)gi=0;const res=document.body.classList.contains('res'),foc=document.activeElement===q;const on=(foc||(res&&!q.value))&&ghostMatch();ghostEl.classList.toggle('on',on);ghostEl.classList.toggle('focused',foc);ghostEl.classList.toggle('full',q.value.length>=ideas[gi].length);const g=curGt();if(g)g.innerHTML=ghostHtml(q.value,ideas[gi])}
+const GSHELL=()=>'<div class="gwin"><span class="gt"></span></div><span class="tabhint"><kbd>Tab</kbd>'+(false?'<span class="th-a">to ask a follow-up</span><span class="th-b">to use this, or just type your own</span>':'<span>to use</span>')+'</span>';
+function ghostSync(){if(!ghostEl.querySelector('.gwin'))ghostEl.innerHTML=GSHELL();const ideas=gIdeas();if(gi>=ideas.length)gi=0;const res=false,foc=document.activeElement===q;const on=false&&ghostMatch()&&!q.readOnly&&!form.classList.contains('searching')&&!searchedNow();ghostEl.classList.toggle('on',on);ghostEl.classList.toggle('focused',foc);ghostEl.classList.toggle('full',q.value.length>=ideas[gi].length);const g=curGt();if(g)g.innerHTML=ghostHtml(q.value,ideas[gi])}
 function ghostMount(){ghostEl.innerHTML=GSHELL();ghostSync()}
 function ghostRoll(){
-  if(q.value||(document.activeElement!==q&&!document.body.classList.contains('res')))return;
+  if(q.value||q.readOnly)return;
   if(!ghostEl.querySelector('.gwin'))ghostMount();
   const ideas=gIdeas(),win=ghostEl.querySelector('.gwin'),old=curGt();gi=(gi+1)%ideas.length;
   if(reduce){old.textContent=ideas[gi];return}
   const n=document.createElement('span');n.className='gt enter';n.textContent=ideas[gi];win.appendChild(n);
   void n.offsetWidth;n.classList.remove('enter');old.classList.add('leave');setTimeout(()=>old.remove(),700);
 }
-const ghostStart=()=>{clearInterval(gTimer);if(!reduce)gTimer=setInterval(ghostRoll,3200)};
-q.addEventListener('focus',()=>{ghostSync();if(!gTimer||!document.body.classList.contains('res')){gi=0;ghostMount()}ghostStart()});
-q.addEventListener('blur',()=>{if(document.body.classList.contains('res')){ghostSync();return}clearInterval(gTimer);ghostEl.classList.remove('on','focused')});
+/* one fixed prompt now, so the ideas no longer roll */
+const ghostStart=()=>{clearInterval(gTimer)};
+q.addEventListener('focus',()=>{ghostSync()});
+q.addEventListener('blur',()=>{ghostSync()});
 q.addEventListener('input',ghostSync);
 /* Chat view, before the bar has been touched: the first Tab jumps into it, then Tab asks the ghost idea or the user just types their own */
-document.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey&&document.body.classList.contains('res')&&(!document.activeElement||document.activeElement===document.body)){e.preventDefault();q.focus()}});
+document.addEventListener('keydown',e=>{if(e.key==='Tab'&&!e.shiftKey&&false&&(!document.activeElement||document.activeElement===document.body)){e.preventDefault();q.focus()}});
 /* Tab (or right arrow at the end) fills the box with the ghost idea; Enter then asks it */
 q.addEventListener('keydown',e=>{
   const idea=gIdeas()[gi]||'',live=ghostEl.classList.contains('on')&&q.value.length<idea.length;
@@ -723,11 +823,9 @@ function guideArt(cat,id){
 function srcRows(d){return d.src.map(id=>{const g=GUIDES[id];return `<a class="card rel" href="${gurl(id)}" target="_blank" rel="noopener"><div class="rimg">${guidePic(id)}</div><div class="rbody"><b>${esc(g[0])}</b><div class="rfoot"><span class="rl">Read guide <i aria-hidden="true">→</i></span><span class="rtime">${g[2]} min read</span></div></div></a>`}).join('')}
 function related(d){const cat=GUIDES[d.src[0]][1];return Object.keys(GUIDES).filter(id=>!d.src.includes(id)).sort((a,b)=>(GUIDES[b][1]===cat)-(GUIDES[a][1]===cat)).slice(0,3)}
 /* guides gathered from every answer in the conversation, newest first; topped up with related ones */
-function guidesBlock(pop){
-  const answered=thread.filter(x=>x.k&&x.phase==='done'),ld=DATA[answered[answered.length-1].k],ids=[];
-  answered.slice().reverse().forEach(x=>DATA[x.k].src.forEach(id=>{if(!ids.includes(id))ids.push(id)}));
-  related(ld).forEach(id=>{if(ids.length<3&&!ids.includes(id))ids.push(id)});
-  return `<div class="relwrap relcol${pop?' pop':''}"><h4 class="relh">Guides related to your conversation</h4><div class="relgrid">${ids.slice(0,3).map(id=>{const g=GUIDES[id];return `<a class="card rel" href="${gurl(id)}" target="_blank" rel="noopener"><div class="rimg">${guidePic(id)}</div><div class="rbody"><b>${esc(g[0])}</b><div class="rfoot"><span class="rl">Read guide <i aria-hidden="true">→</i></span><span class="rtime">${g[2]} min read</span></div></div></a>`}).join('')}</div></div>`}
+function guidesBlock(d,pop){
+  const ids=d.src.slice(0,3);
+  return `<div class="relwrap relcol${pop?' pop':''}"><h4 class="relh">Guides related to your search</h4><div class="relgrid">${ids.map(id=>{const g=GUIDES[id];return `<a class="card rel" href="${gurl(id)}" target="_blank" rel="noopener"><div class="rimg">${guidePic(id)}</div><div class="rbody"><b>${esc(g[0])}</b><div class="rfoot"><span class="rl">Read guide <i aria-hidden="true">→</i></span><span class="rtime">${g[2]} min read</span></div></div></a>`}).join('')}</div></div>`}
 function fmt(d){
   const key=d.key?'<p class="key"><b>In short:</b> '+d.key+'</p>':'';
   const tbl=d.table?'<div class="vs"><table><caption>'+d.table.cap+'</caption><thead><tr>'+d.table.h.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+d.table.rows.map(r=>'<tr><th scope="row">'+r[0]+'</th>'+r.slice(1).map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':'';
@@ -735,8 +833,9 @@ function fmt(d){
   const l1=d.paras.join('').replace(/\[(\d)\]/g,'').replace(/\{([^}]+)\}/g,(m,x)=>'<a href="'+(d.link?gurl(d.link):'#')+'" target="_blank" rel="noopener">'+x+'</a>');
   return key+l1+tbl+stp+(d.steps?'':`<ul class="points">${d.points.map(p=>`<li>${p}</li>`).join('')}</ul>`);
 }
-const fmtT=ms=>ms?new Date(ms).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'';
-function gpanel(d,pop){return `<div class="gpanel"${pop?' style="animation:rise .45s .1s both"':''}><div class="gph">Guides behind this answer</div>${d.src.map((id,n)=>{const g=GUIDES[id];return `<a class="gp" href="${gurl(id)}" target="_blank" rel="noopener"><span class="gi">${guidePic(id)}</span><span class="gm"><span class="gc">${esc(g[1])} · ${g[2]} min read</span><b>${esc(g[0])}</b></span><span class="ga">${arrowOut}</span></a>`}).join('')}</div>`}
+const infoIc='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>';
+function relq(d,pop){return `<div class="relq${pop?' pop d1':''}"><h4 class="relh">Related questions</h4><div class="fups">${d.fups.map(f=>`<button class="fup" data-q="${esc(f)}">${esc(f)}</button>`).join('')}</div></div>`}
+function explainer(){return `<section class="explain"><div class="exh"><h2>Powered by Artificial Intelligence<svg class="exs" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></h2></div><p class="exp">Ask a question and AI searches our Help &amp; Guides for your answer, then suggests what to read next.</p><ul class="exl"><li><h3>Straight to the point</h3><p>Ask your question and get a quick, simple answer.</p></li><li><h3>Backed by our guides</h3><p>Every answer is drawn from our Help &amp; Guides.</p></li><li><h3>More to read</h3><p>See the guides behind it and keep exploring.</p></li></ul><figure class="exfig"><img src="https://www.carfinance247.co.uk/dA/645aedc25e/CTA_01_New.png/1200w/jpeg_q/80" alt="A couple on a sofa looking at a phone together" loading="lazy" decoding="async" onerror="this.remove()"><div class="expill" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg><span><b>Ask AI</b> Can I get car finance with a CCJ?</span></div></figure></section>`}
 function turnHtml(t,i){
   const last=i===thread.length-1, d=t.k?DATA[t.k]:null;
   let main='';
@@ -760,60 +859,44 @@ function turnHtml(t,i){
     const based=`<div class="based"><span>Based on ${d.src.length} guides</span>${d.src.map((id,n)=>`<a href="${gurl(id)}" target="_blank" rel="noopener"><i>${n+1}</i><span>${esc(GUIDES[id][0])}</span></a>`).join('')}</div>`;
     main=`<div class="reply"><article class="bubble answer ${done?'done':''}">
       <div class="ahead"><h3 class="at">${esc(d.title)}</h3></div><div class="body" data-body>${done?fmt(d):st?(t.part||''):''}</div>
-      ${done?gpanel(d,t.pop):''}
       ${st?'<p class="stopped">Answer stopped. <button class="lnk" data-regen>Ask again</button></p>':done?'':'<button class="skip" data-skip>Skip animation</button>'}
-      </article>${(done||st)&&t.ansAt?`<div class="meta meta-bot">Car Finance 247 AI · <time>${fmtT(t.ansAt)}</time></div>`:''}</div>`;
+      </article></div>`;
+    if(done)main+=guidesBlock(d,t.pop);
   }
-  return `<section class="turn${t.enter?' enter':''}" data-i="${i}"><div class="q"><div class="you">${esc(t.text)}</div>${t.at?`<div class="meta">You · <time>${fmtT(t.at)}</time></div>`:''}</div><div class="result"><div>${main}</div></div></section>`;
+  return `<section class="turn${t.enter?' enter':''}" data-i="${i}"><div class="result"><div>${main}</div></div></section>`;
 }
 function idle(){stage.innerHTML=''}
 const isPhone=()=>matchMedia('(max-width:600px)').matches;
-const phText=()=>isPhone()?'Ask AI...':(document.body.classList.contains('res')?'Ask a follow-up…':'Ask our AI your question...');
+const phText=()=>matchMedia('(max-width:360px)').matches?"Type what you're after…":"Type what you're looking for…";
 matchMedia('(max-width:600px)').addEventListener('change',()=>{q.placeholder=phText()});
+matchMedia('(max-width:360px)').addEventListener('change',()=>{q.placeholder=phText()});
 function saveThread(){try{sessionStorage.setItem('cf247thread',JSON.stringify(thread.filter(t=>t.phase==='done'||t.phase==='none').map(t=>({text:t.text,k:t.k,at:t.at,ansAt:t.ansAt}))))}catch(_){}}
 function render(){
-  const on=thread.length>0;stage.classList.toggle("res",on);document.body.classList.toggle('res',on);
+  const on=thread.length>0;document.body.classList.toggle('res',on);
   document.querySelectorAll('#seg button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.s==='idle')!==on)));
-  const sw=document.querySelector('.searchwrap'),dock=$('#dock');
-  q.placeholder=phText();updGo();
-  if(on){if(sw.parentElement!==dock){dock.prepend(sw);ghostEl.classList.remove('on')}}
-  else if(sw.parentElement===dock){$('#chips').before(sw)}
-  saveThread();
-  gi=0;if(on){ghostMount();ghostStart()}else if(document.activeElement===q){ghostMount()}else{clearInterval(gTimer);ghostEl.classList.remove('on','focused')}
-  const below=$('#below');
-  if(!thread.length){idle();below.innerHTML='';return}
-  stage.innerHTML=`<div class="thread">${thread.map(turnHtml).join('')}</div>`;
-  /* sits below the search bar: follow-up ideas and related guides for the latest answer, then the help strip */
-  const lt=thread[thread.length-1],ld=lt.k?DATA[lt.k]:null,ready=ld&&lt.phase==='done';
-  const pp=lt.pop?' pop':'';
-  below.innerHTML=(ready?guidesBlock(!!pp):'')
-   +`<div class="helpstrip${pp?' pop d3':''}"><div><h3>Can't find the right answer?</h3><p>Our Manchester based team is ready to help you.</p></div><a class="btn" href="https://www.carfinance247.co.uk/contact-us" target="_blank" rel="noopener">Get in touch</a></div>`;
+  if(!form.classList.contains('searching'))q.placeholder=phText();updGo();saveThread();
+  gi=0;ghostMount();ghostStart();
+  /* the "Get in touch" strip sits above the footer in every state */
+  $('#below').innerHTML=`<div class="helpstrip${on&&thread[thread.length-1].pop?' pop d3':''}"><div><h3>Can't find the right answer?</h3><p>Our Manchester based team is ready to help you.</p></div><a class="btn" href="https://www.carfinance247.co.uk/contact-us" target="_blank" rel="noopener">Get in touch</a></div>${on&&thread[thread.length-1].phase==='done'?`<p class="disc${thread[thread.length-1].pop?' pop d3':''}">${infoIc}<span>This answer is generated by AI from our guides and may contain errors. It's general information, not financial advice.</span></p>`:''}`;
+  stage.innerHTML=on?`<div class="thread">${thread.map(turnHtml).join('')}</div>`:explainer();
 }
 
 /* ---------- flow ---------- */
 function ask(text,opt={}){
   text=text.trim();if(!text)return;
   const p=piiCheck(text);if(p){syncInput();q.focus();return}
-  const prev=thread[thread.length-1];
-  if(prev&&(opt.keep!==undefined?opt.keep:true)&&(prev.phase==='loading'||prev.phase==='stream')){clearTimers();prev.instant=true;finish(prev)}
   clearTimers();
   const k=opt.k||pick(text), t={text,k,at:Date.now(),phase:'loading',step:0,hold:!!opt.hold,instant:!!opt.instant};
   if(opt.error){t.phase='error'}
   const first=thread.length===0;
   const apply=()=>{
-    if(opt.keep!==undefined?opt.keep:thread.length>0)thread.push(t);else thread=[t];
-    t.enter=true;q.value='';syncInput();render();t.enter=false;
-    if(opt.scroll!==false){
-      if(first)window.scrollTo(0,0);
-      else requestAnimationFrame(()=>{
-        const el=stage.querySelector('.turn:last-child .q');
-        if(el)window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-24,behavior:reduce?'auto':'smooth'});
-      });
-    }
+    thread=[t];
+    t.enter=true;q.value=text;syncInput();render();t.enter=false;
+    if(opt.scroll!==false&&isPhone())requestAnimationFrame(()=>{const y=document.querySelector('.searchwrap').getBoundingClientRect().top+window.scrollY-16;window.scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'})});
     if(t.phase==='loading')run(t);
     if(t.phase==='error')announce('Sorry, something went wrong.');
   };
-  /* lander -> chat: the search bar glides down into the conversation, the hero shrinks, the page crossfades */
+  /* the hero tightens up and the page crossfades to the answer */
   if(first&&!reduce&&document.startViewTransition)vt(apply);else apply();
 }
 function vt(cb){const v=document.startViewTransition(cb);[v.ready,v.finished,v.updateCallbackDone].forEach(p=>p&&p.catch(()=>{}))}
@@ -829,18 +912,15 @@ function run(t){
   later(()=>finish(t),2500);
 }
 function rerenderTurn(t){const i=thread.indexOf(t);const el=stage.querySelector(`[data-i="${i}"]`);if(el)el.outerHTML=turnHtml(t,i);updGo()}
-/* the Ask button becomes Stop while an answer is being found or written (and the box is empty) */
-const STOP_IC='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
+/* while an answer is being found or written the question stays in the bar (locked) and the magnifier is muted */
+let wasBusy=false;
 function updGo(){
-  const t=thread[thread.length-1],busy=!!t&&(t.phase==='loading'||t.phase==='stream')&&!q.value.trim();
-  const b=form.querySelector('.go');if(!b)return;if(!b.dataset.o)b.dataset.o=b.innerHTML;
-  if(b.classList.contains('stop')===busy)return;
-  b.classList.toggle('stop',busy);b.innerHTML=busy?'<span class="t">Stop</span>'+STOP_IC:b.dataset.o;b.setAttribute('aria-label',busy?'Stop answering':'Ask AI');
-}
-function stop(){
-  const t=thread[thread.length-1];if(!t)return;clearTimers();
-  if(t.phase==='loading'){thread.pop();q.value=t.text;syncInput();render();announce('Stopped. Your question is back in the box.');q.focus();return}
-  if(t.phase==='stream'){t.phase='stopped';t.ansAt=Date.now();render();announce('Answer stopped.')}
+  const t=thread[thread.length-1],busy=!!t&&(t.phase==='loading'||t.phase==='stream');
+  form.classList.toggle('searching',busy);
+  const b=form.querySelector('.go');if(b){if(!b.dataset.o)b.dataset.o=b.innerHTML;b.disabled=busy;}
+  if(busy){q.readOnly=true;ghostEl.classList.remove('on')}
+  else if(wasBusy){q.readOnly=false;q.placeholder=phText()}
+  wasBusy=busy;form.classList.toggle('has',searchedNow());
 }
 function finish(t){
   if(!t.k){t.phase='none';announce("We couldn't find that in our guides.");rerenderTurn(t);return}
@@ -879,10 +959,9 @@ $('#seg').addEventListener('click',e=>{
   else if(s==='typing'){window.scrollTo({top:0});q.value='what is p';syncInput();setTimeout(()=>{q.focus();openDD()},0)}
   else if(s==='loading'){ask('Can I swap my car on finance?',{hold:true,scroll:false})}
   else if(s==='answer'){ask('What is PCP?',{instant:true,scroll:false})}
-  else if(s==='follow'){ask('What is PCP?',{instant:true,scroll:false});ask('Can I get PCP with bad credit?',{keep:true,instant:true,scroll:false,k:'credit'})}
   else if(s==='none'){ask('best pizza near me',{instant:true,scroll:false})}
   else if(s==='error'){ask('What is PCP?',{error:true,scroll:false})}
-  if(s!=='idle'&&s!=='typing')window.scrollTo({top:300,behavior:'auto'});
+  if(s!=='idle'&&s!=='typing')window.scrollTo({top:isPhone()?Math.max(0,document.querySelector('.searchwrap').getBoundingClientRect().top+scrollY-16):0,behavior:'auto'});
 });
 /* track the visible viewport (shrinks when the mobile keyboard opens) so the suggestions never run under it */
 if(window.visualViewport){const setVV=()=>{const s=document.documentElement.style,v=visualViewport;s.setProperty('--vvh',v.height+'px');s.setProperty('--kb',Math.max(0,innerHeight-v.height-v.offsetTop)+'px')};visualViewport.addEventListener('resize',setVV);visualViewport.addEventListener('scroll',setVV);setVV()}
@@ -898,8 +977,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 document.addEventListener('click',e=>{if(!mnav.hidden&&!e.target.closest('#mnav,.menu'))setMenu(false)});
 matchMedia('(min-width:1001px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
 /* keep the conversation for this browser tab, so coming back from a guide (or a refresh) doesn't lose it */
-try{const saved=JSON.parse(sessionStorage.getItem('cf247thread')||'[]');if(Array.isArray(saved)&&saved.length)thread=saved.map(x=>({at:+x.at||0,ansAt:+x.ansAt||0,text:String(x.text),k:x.k&&DATA[x.k]?x.k:null,phase:x.k&&DATA[x.k]?'done':'none',step:0,instant:true}))}catch(_){}
+try{const saved=JSON.parse(sessionStorage.getItem('cf247thread')||'[]');if(Array.isArray(saved)&&saved.length)thread=saved.slice(-1).map(x=>({at:+x.at||0,ansAt:+x.ansAt||0,text:String(x.text),k:x.k&&DATA[x.k]?x.k:null,phase:x.k&&DATA[x.k]?'done':'none',step:0,instant:true}))}catch(_){}
 render();
+try{if(thread.length){q.value=thread[0].text;syncInput()}}catch(_){}
 </script>
 </body>
 </html>
