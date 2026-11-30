@@ -483,7 +483,7 @@ body.res .answer,body.res .msg{box-shadow:0 10px 32px rgba(105,5,242,.12)}
 .exh h2{margin:0;font-size:26px;line-height:32px}
 .exp{margin:0 0 32px;font-size:18px;line-height:28px}
 .exl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
-.exfig{position:relative;margin:36px 0 0;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,var(--purple-10),#DDF8F3);aspect-ratio:21/8}
+.exfig{position:relative;margin:0 0 36px;border-radius:8px;overflow:hidden;background:linear-gradient(135deg,var(--purple-10),#DDF8F3);aspect-ratio:21/8}
 .exfig img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .exfig::after{content:"";position:absolute;inset:auto 0 0 0;height:35%;background:linear-gradient(to bottom,rgba(255,255,255,0),rgba(255,255,255,.0))}
 .expill{position:absolute;right:24px;bottom:24px;display:flex;align-items:center;gap:10px;max-width:calc(100% - 48px);padding:10px 16px;border-radius:8px;background:rgba(255,255,255,.92);box-shadow:0 8px 28px rgba(20,0,80,.28);font-size:15px;line-height:20px;color:#000;white-space:nowrap}
@@ -502,7 +502,7 @@ body.res .answer,body.res .msg{box-shadow:0 10px 32px rgba(105,5,242,.12)}
   .exh h2{font-size:21px;line-height:28px}
   .exp{font-size:16px;line-height:24px;margin-bottom:22px}
   .exl h3{font-size:17px}
-  .exfig{margin-top:24px;aspect-ratio:4/3}
+  .exfig{margin:0 0 24px;aspect-ratio:4/3}
   .exfig img{object-position:50% 35%}
   .expill{right:12px;bottom:12px;max-width:calc(100% - 24px);padding:8px 12px;font-size:13px;line-height:18px}
   .helpstrip{margin-top:32px}
@@ -835,7 +835,7 @@ function fmt(d){
 }
 const infoIc='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M11 7h2v2h-2zm0 4h2v6h-2zm1-9C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/></svg>';
 function relq(d,pop){return `<div class="relq${pop?' pop d1':''}"><h4 class="relh">Related questions</h4><div class="fups">${d.fups.map(f=>`<button class="fup" data-q="${esc(f)}">${esc(f)}</button>`).join('')}</div></div>`}
-function explainer(){return `<section class="explain"><div class="exh"><h2>Powered by Artificial Intelligence<svg class="exs" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></h2></div><p class="exp">Ask a question and AI searches our Help &amp; Guides for your answer, then suggests what to read next.</p><ul class="exl"><li><h3>Straight to the point</h3><p>Ask your question and get a quick, simple answer.</p></li><li><h3>Backed by our guides</h3><p>Every answer is drawn from our Help &amp; Guides.</p></li><li><h3>More to read</h3><p>See the guides behind it and keep exploring.</p></li></ul><figure class="exfig"><img src="https://www.carfinance247.co.uk/dA/645aedc25e/CTA_01_New.png/1200w/jpeg_q/80" alt="A couple on a sofa looking at a phone together" loading="lazy" decoding="async" onerror="this.remove()"><div class="expill" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg><span><b>Ask AI</b> Can I get car finance with a CCJ?</span></div></figure></section>`}
+function explainer(){return `<section class="explain"><div class="exh"><h2>Powered by Artificial Intelligence<svg class="exs" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg></h2></div><p class="exp">Ask a question and AI searches our Help &amp; Guides for your answer, then suggests what to read next.</p><figure class="exfig"><img src="https://www.carfinance247.co.uk/dA/645aedc25e/CTA_01_New.png/1200w/jpeg_q/80" alt="A couple on a sofa looking at a phone together" loading="lazy" decoding="async" onerror="this.remove()"><div class="expill" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg><span><b>Ask AI</b> Can I get car finance with a CCJ?</span></div></figure><ul class="exl"><li><h3>Straight to the point</h3><p>Ask your question and get a quick, simple answer.</p></li><li><h3>Backed by our guides</h3><p>Every answer is drawn from our Help &amp; Guides.</p></li><li><h3>More to read</h3><p>See the guides behind it and keep exploring.</p></li></ul></section>`}
 function turnHtml(t,i){
   const last=i===thread.length-1, d=t.k?DATA[t.k]:null;
   let main='';
