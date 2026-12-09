@@ -588,6 +588,11 @@ main :focus-visible{outline-color:var(--purple)}
 .helpstrip{background:#fff;color:#000;box-shadow:0 2px 12px rgba(105,5,242,.14),0 0 0 1px rgba(105,5,242,.06)}
 .helpstrip :focus-visible{outline-color:var(--purple)}
 .quotebar :focus-visible{outline-color:var(--green)}
+/* quote call to action at the foot of an answer */
+.acta{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;margin-top:20px;padding-top:20px;border-top:1px solid #ece4fb}
+.acta p{margin:0;font-size:16px;line-height:24px}
+.acta .btn{white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+@media(max-width:600px){.acta{flex-direction:column;align-items:flex-start;margin-top:16px;padding-top:16px}.acta p{font-size:14px;line-height:20px}.acta .btn{padding:0 18px;min-height:44px;font-size:15px}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
 </head>
@@ -908,7 +913,7 @@ function turnHtml(t,i){
     const based=`<div class="based"><span>Based on ${d.src.length} guides</span>${d.src.map((id,n)=>`<a href="${gurl(id)}" target="_blank" rel="noopener"><i>${n+1}</i><span>${esc(GUIDES[id][0])}</span></a>`).join('')}</div>`;
     main=`<div class="reply"><article class="bubble answer ${done?'done':''}">
       <div class="ahead"><h2 class="at">${esc(d.title)}</h2></div><div class="body" data-body>${done?fmt(d):st?(t.part||''):''}</div>
-      ${st?'<p class="stopped">Answer stopped. <button class="lnk" data-regen>Ask again</button></p>':done?'':'<button class="skip" data-skip>Skip animation</button>'}
+      ${st?'<p class="stopped">Answer stopped. <button class="lnk" data-regen>Ask again</button></p>':done?`<div class="acta"><p><b>Ready to see what you could get?</b><br>Get a tailored quote and a decision in minutes.</p><a class="btn" href="https://apply.carfinance247.co.uk/?submissionTypeId=1" target="_blank" rel="noopener">Get my quote <span aria-hidden="true">&rarr;</span></a></div>`:''}
       </article></div>`;
     if(done)main+=guidesBlock(d,t.pop);
   }
