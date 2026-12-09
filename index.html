@@ -566,6 +566,28 @@ main :focus-visible{outline-color:var(--purple)}
 /* photo caption: soft scrim so the white text holds up on any part of the photo */
 .exfig::after{height:45%;background:linear-gradient(to bottom,rgba(0,0,0,0),rgba(0,0,0,.4));pointer-events:none}
 .expill{z-index:1;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+/* quote banner: white card on a soft lilac band, sits above the help strip */
+.quotebar{margin-top:40px;background:#fff;color:#000;border-radius:8px;padding:24px 28px;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 2px 12px rgba(105,5,242,.14),0 0 0 1px rgba(105,5,242,.06)}
+.quotebar h2{margin:0;font-size:24px;line-height:30px;font-weight:700}
+.quotebar p{margin:0}
+.quotebar .btn{white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.quotebar+.helpstrip{margin-top:24px}
+.after-area{position:relative}
+@media(max-width:600px){
+  .quotebar{margin-top:24px;padding:16px;gap:10px;flex-direction:column;align-items:flex-start}
+  .quotebar h2{font-size:17px;line-height:22px}
+  .quotebar p{font-size:14px;line-height:20px;margin-top:2px}
+  .quotebar .btn{padding:0 18px;min-height:44px;display:inline-flex;align-items:center;font-size:15px}
+  .quotebar+.helpstrip{margin-top:16px}
+}
+.quotebar{position:relative;margin-top:48px}
+.quotebar+.helpstrip{margin-top:48px}
+@media(max-width:600px){.quotebar{margin-top:40px}.quotebar+.helpstrip{margin-top:32px}}
+/* colour swap: the quote banner is the primary one (purple), the help strip the quieter white card */
+.quotebar{background:var(--purple);color:#fff;box-shadow:none}
+.helpstrip{background:#fff;color:#000;box-shadow:0 2px 12px rgba(105,5,242,.14),0 0 0 1px rgba(105,5,242,.06)}
+.helpstrip :focus-visible{outline-color:var(--purple)}
+.quotebar :focus-visible{outline-color:var(--green)}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap">
 </head>
@@ -904,7 +926,7 @@ function render(){
   if(!form.classList.contains('searching'))q.placeholder=phText();updGo();saveThread();
   gi=0;ghostMount();ghostStart();
   /* the "Get in touch" strip sits above the footer in every state */
-  $('#below').innerHTML=`<div class="helpstrip${on&&thread[thread.length-1].pop?' pop d3':''}"><div><h2>Can't find the right answer?</h2><p>Our Manchester based team is ready to help you.</p></div><a class="btn" href="https://www.carfinance247.co.uk/contact-us" target="_blank" rel="noopener">Get in touch</a></div>${on&&thread[thread.length-1].phase==='done'?`<p class="disc${thread[thread.length-1].pop?' pop d3':''}">${infoIc}<span>This AI-generated content may contain errors. Avoid sending personal information. It's general information, not financial advice.</span></p>`:''}`;
+  $('#below').innerHTML=`<div class="quotebar${on&&thread[thread.length-1].pop?' pop d3':''}"><div><h2>Eager to find out more?</h2><p>Get a tailored quote and receive a decision in minutes.</p></div><a class="btn" href="https://apply.carfinance247.co.uk/?submissionTypeId=1" target="_blank" rel="noopener">Get my quote <span aria-hidden="true">&rarr;</span></a></div><div class="helpstrip${on&&thread[thread.length-1].pop?' pop d3':''}"><div><h2>Still can't find the right answer?</h2><p>Our Manchester based team is ready to help you.</p></div><a class="btn" href="https://www.carfinance247.co.uk/contact-us" target="_blank" rel="noopener">Get in touch</a></div>${on&&thread[thread.length-1].phase==='done'?`<p class="disc${thread[thread.length-1].pop?' pop d3':''}">${infoIc}<span>This AI-generated content may contain errors. Avoid sending personal information. It's general information, not financial advice.</span></p>`:''}`;
   stage.innerHTML=on?`<div class="thread">${thread.map(turnHtml).join('')}</div>`:explainer();
 }
 
